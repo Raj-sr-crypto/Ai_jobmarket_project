@@ -125,6 +125,119 @@ st.plotly_chart(fig, use_container_width=True)
 # Display table
 st.dataframe(job_type_df, use_container_width=True)
 
+## comapny analysis to ten companys 
+
+
+# Company Analysis
+
+st.divider()
+st.subheader("🏢 Top 10 Companies Hiring")
+
+company_df = (
+    df["company_name"]
+    .dropna()
+    .value_counts()
+    .head(10)
+    .reset_index()
+)
+
+company_df.columns = ["Company", "Job Count"]
+
+# Create bar chart
+fig = px.bar(
+    company_df,
+    x="Job Count",
+    y="Company",
+    orientation="h",
+    title="Top 10 Companies by Job Openings",
+    text="Job Count"
+)
+
+fig.update_layout(
+    yaxis={"categoryorder": "total ascending"}
+)
+
+st.plotly_chart(fig, use_container_width=True)
+
+# Display company data
+st.dataframe(company_df, use_container_width=True)
+
+## dashbords 
+st.set_page_config(
+    page_title="AI Job Market Analytics",
+    page_icon="💼",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+
+st.markdown("""
+<style>
+.main {
+    background-color: #f5f7fa;
+}
+
+h1 {
+    color: #17365D;
+    font-weight: bold;
+}
+
+h2, h3 {
+    color: #24476B;
+}
+
+[data-testid="stMetric"] {
+    background-color: white;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #e0e5ec;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
+# Project Overview
+
+st.divider()
+
+st.header("📌 Project Overview")
+
+st.write("""
+The AI-Assisted Job Market Tracker collects and analyzes job market data
+to identify hiring trends, in-demand skills, job locations, and work modes.
+
+The project uses Python, Pandas, SQL, and Streamlit to transform raw
+job postings into useful insights.
+""")
+
+# Key Insights
+st.header("📊 Key Market Insights")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.info(
+        f"Total job postings analyzed: {len(df)}"
+    )
+
+    top_company = df["company_name"].value_counts().head(1)
+
+    if not top_company.empty:
+        st.info(
+            f"Company with most listings: {top_company.index[0]}"
+        )
+
+with col2:
+    top_location = df["location"].value_counts().head(1)
+
+    if not top_location.empty:
+        st.info(
+            f"Top hiring location: {top_location.index[0]}"
+        )
+
+    st.info(
+        f"Unique companies: {df['company_name'].nunique()}"
+    )
 
 
 
